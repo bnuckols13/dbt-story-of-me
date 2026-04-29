@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Story of Me &mdash; The Default Mode Network</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --text:       #1C1917;
+            --text-2:     #57534E;
+            --text-3:     #A8A29E;
+            --accent:     #6D28D9;
+            --accent-bg:  #F5F3FF;
+            --cool:       #C2410C;
+            --cool-bg:    #FFF7ED;
+            --neutral:    #6B7280;
+            --neutral-bg: #F3F4F6;
+            --border:     #E7E5E4;
+            --bg:         #FAFAF7;
+            --surface:    #FFFFFF;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body::before {
+            content: '';
+            display: block;
+            height: 3px;
+            background: linear-gradient(90deg, var(--cool) 0%, var(--accent) 100%);
+        }
+
+        .container { max-width: 720px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+
+        /* ---- Header ---- */
+        .header { margin-bottom: 2.5rem; }
+        .header-label {
+            font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em;
+            text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem;
+        }
+        h1 {
+            font-size: 2.4rem; font-weight: 700; line-height: 1.15;
+            color: var(--text); letter-spacing: -0.02em; margin-bottom: 0.5rem;
+        }
+        .subtitle { font-size: 1.05rem; color: var(--text-2); }
+
+        /* ---- Nav ---- */
+        .nav {
+            display: flex; gap: 0.25rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 2.5rem; overflow-x: auto; -webkit-overflow-scrolling: touch;
+        }
+        .nav button {
+            background: none; border: none; border-bottom: 2px solid transparent;
+            padding: 0.75rem 1rem; font-family: inherit; font-size: 0.875rem; font-weight: 500;
+            color: var(--text-3); cursor: pointer; white-space: nowrap;
+            transition: color 0.15s, border-color 0.15s;
+        }
+        .nav button:hover { color: var(--text-2); }
+        .nav button.active { color: var(--accent); font-weight: 600; border-bottom-color: var(--accent); }
+
+        /* ---- Pages ---- */
+        .page { display: none; }
+        .page.active { display: block; animation: appear 0.25s ease; }
+        @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+
+        /* ---- Typography ---- */
+        .section-label {
+            font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+            color: var(--text-3); margin-bottom: 0.5rem;
+        }
+        .section-label.warm { color: var(--accent); }
+        .section-label.cool { color: var(--cool); }
+
+        h2 {
+            font-size: 1.35rem; font-weight: 700; color: var(--text);
+            letter-spacing: -0.01em; margin-bottom: 0.75rem;
+        }
+        h3 { font-size: 1.05rem; font-weight: 600; color: var(--text); margin-bottom: 0.5rem; }
+        .body-text { font-size: 0.95rem; color: var(--text-2); line-height: 1.8; }
+        .body-text + .body-text { margin-top: 0.75rem; }
+        .body-text strong { color: var(--text); font-weight: 600; }
+
+        .timing { font-size: 0.75rem; font-weight: 500; color: var(--text-3); float: right; margin-top: 0.2rem; }
+
+        .divider { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+
+        /* ---- Callout ---- */
+        .callout { border-left: 3px solid var(--border); padding: 1rem 1.25rem; margin: 1.5rem 0; }
+        .callout.warm { border-left-color: var(--accent); background: var(--accent-bg); }
+        .callout.cool { border-left-color: var(--cool); background: var(--cool-bg); }
+        .callout .callout-label {
+            font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+            color: var(--text-3); margin-bottom: 0.4rem;
+        }
+        .callout.warm .callout-label { color: var(--accent); }
+        .callout.cool .callout-label { color: var(--cool); }
+        .callout p { font-size: 0.9rem; color: var(--text-2); line-height: 1.7; }
+        .callout p strong { color: var(--text); }
+        .callout p + p { margin-top: 0.6rem; }
+
+        /* ---- Steps ---- */
+        .steps { margin: 1.5rem 0; }
+        .step {
+            display: flex; gap: 1rem; align-items: baseline;
+            padding: 0.75rem 0; border-bottom: 1px solid var(--border);
+        }
+        .step:last-child { border-bottom: none; }
+        .step-num { font-size: 0.8rem; font-weight: 700; color: var(--text-3); flex-shrink: 0; width: 1.5rem; text-align: right; }
+        .step-content { flex: 1; }
+        .step-q { font-size: 0.95rem; font-weight: 600; color: var(--text); }
+        .step-hint { font-size: 0.82rem; color: var(--text-3); margin-top: 0.15rem; line-height: 1.6; }
+
+        /* ---- Accordion ---- */
+        .accordion { margin: 1.5rem 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+        .acc-item { border-bottom: 1px solid var(--border); }
+        .acc-item:last-child { border-bottom: none; }
+        .acc-header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1rem 1.25rem; cursor: pointer; background: var(--surface);
+            transition: background 0.15s; user-select: none;
+        }
+        .acc-header:hover { background: var(--bg); }
+        .acc-title { font-size: 0.95rem; font-weight: 600; color: var(--text); }
+        .acc-icon { font-size: 1.1rem; color: var(--text-3); transition: transform 0.2s; font-weight: 300; line-height: 1; }
+        .acc-item.open .acc-icon { transform: rotate(45deg); }
+        .acc-body { display: none; padding: 0 1.25rem 1.25rem; background: var(--surface); }
+        .acc-item.open .acc-body { display: block; }
+        .acc-body p { font-size: 0.9rem; color: var(--text-2); line-height: 1.75; }
+        .acc-body p + p { margin-top: 0.75rem; }
+        .acc-body .aside {
+            margin-top: 0.75rem; font-size: 0.85rem; font-style: italic;
+            color: var(--text-3); padding-left: 1rem; border-left: 2px solid var(--border);
+        }
+        .acc-body .citation {
+            margin-top: 0.75rem; font-size: 0.78rem; color: var(--text-3);
+            font-family: 'SF Mono', ui-monospace, Menlo, monospace;
+        }
+        .predict-tag {
+            display: inline-block; font-size: 0.65rem; font-weight: 600;
+            letter-spacing: 0.1em; text-transform: uppercase;
+            color: var(--cool); background: var(--cool-bg);
+            padding: 0.15rem 0.45rem; border-radius: 3px;
+            margin-right: 0.5rem; vertical-align: middle;
+        }
+
+        /* ---- Three modes (cards) ---- */
+        .mode-stack { margin: 1.5rem 0; display: flex; flex-direction: column; gap: 0.85rem; }
+        .mode-card {
+            border: 1px solid var(--border); border-radius: 8px;
+            background: var(--surface); padding: 1.1rem 1.25rem;
+        }
+        .mode-card.is-rumination { border-left: 4px solid var(--accent); }
+        .mode-card.is-wander { border-left: 4px solid var(--neutral); }
+        .mode-card.is-solving { border-left: 4px solid var(--cool); }
+        .mode-card .mode-label {
+            font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em;
+            text-transform: uppercase; margin-bottom: 0.35rem;
+        }
+        .mode-card.is-rumination .mode-label { color: var(--accent); }
+        .mode-card.is-wander .mode-label { color: var(--neutral); }
+        .mode-card.is-solving .mode-label { color: var(--cool); }
+        .mode-card h3 { margin-bottom: 0.4rem; }
+        .mode-card p {
+            font-size: 0.9rem; color: var(--text-2); line-height: 1.7;
+        }
+        .mode-card p + p { margin-top: 0.55rem; }
+        .mode-card p strong { color: var(--text); font-weight: 600; }
+
+        /* ---- LOOP DETECTOR ---- */
+        .loop-wrap {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;
+            margin: 1.75rem 0; align-items: start;
+        }
+        .loop-chips {
+            display: flex; flex-direction: column; gap: 0.45rem;
+            padding: 1rem; border: 1px solid var(--border); border-radius: 10px;
+            background: var(--bg);
+        }
+        .loop-chips-label {
+            font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em;
+            text-transform: uppercase; color: var(--text-3); margin-bottom: 0.35rem;
+        }
+        .loop-chip {
+            background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
+            padding: 0.55rem 0.75rem; font-family: inherit; font-size: 0.83rem; font-weight: 500;
+            color: var(--text-2); cursor: pointer; text-align: left; line-height: 1.45;
+            transition: border-color 0.15s, color 0.15s, background 0.15s;
+        }
+        .loop-chip:hover { border-color: var(--accent); color: var(--text); }
+        .loop-chip.active {
+            border-color: var(--accent); color: var(--accent); background: var(--accent-bg); font-weight: 600;
+        }
+
+        .loop-card {
+            border: 1px solid var(--border); border-radius: 10px; background: var(--surface);
+            padding: 1.25rem 1.35rem; transition: border-color 0.2s;
+            display: flex; flex-direction: column; min-height: 100%;
+        }
+        .loop-card.mode-rumination { border-color: var(--accent); }
+        .loop-card.mode-wander { border-color: var(--neutral); }
+        .loop-card.mode-solving { border-color: var(--cool); }
+        .loop-mode-label {
+            font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em;
+            text-transform: uppercase; color: var(--text-3); margin-bottom: 0.35rem;
+        }
+        .loop-card.mode-rumination .loop-mode-label { color: var(--accent); }
+        .loop-card.mode-wander .loop-mode-label { color: var(--neutral); }
+        .loop-card.mode-solving .loop-mode-label { color: var(--cool); }
+        .loop-thought {
+            font-size: 1rem; font-weight: 600; color: var(--text);
+            margin-bottom: 0.75rem; line-height: 1.4; font-style: italic;
+        }
+        .loop-thought::before { content: '\201C'; }
+        .loop-thought::after { content: '\201D'; }
+        .loop-diagnosis {
+            font-size: 0.85rem; color: var(--text-2); line-height: 1.6;
+            margin-bottom: 0.85rem; padding-bottom: 0.85rem; border-bottom: 1px solid var(--border);
+        }
+        .loop-diagnosis strong { color: var(--text); font-weight: 600; }
+        .loop-redirect-label {
+            font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em;
+            text-transform: uppercase; color: var(--text-3); margin-bottom: 0.4rem;
+        }
+        .loop-redirect {
+            font-size: 0.88rem; color: var(--text-2); line-height: 1.7;
+        }
+        .loop-redirect strong { color: var(--text); font-weight: 600; }
+        .loop-redirect + .loop-redirect { margin-top: 0.5rem; }
+
+        /* ---- Discussion ---- */
+        .questions { margin: 1.5rem 0; }
+        .question { padding: 1rem 0; border-bottom: 1px solid var(--border); }
+        .question:last-child { border-bottom: none; }
+        .question-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3); margin-bottom: 0.3rem; }
+        .question-text { font-size: 0.95rem; font-weight: 500; color: var(--text); line-height: 1.7; }
+        .question-note { font-size: 0.82rem; font-style: italic; color: var(--text-3); margin-top: 0.3rem; }
+
+        /* ---- Options grid ---- */
+        .options-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin: 1.5rem 0;
+        }
+        .option {
+            border: 1px solid var(--border); border-radius: 8px;
+            padding: 1rem 1.15rem; background: var(--surface);
+            cursor: pointer; transition: border-color 0.15s, background 0.15s;
+        }
+        .option:hover { border-color: var(--accent); }
+        .option.selected { border-color: var(--accent); background: var(--accent-bg); }
+        .option-label {
+            font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em;
+            text-transform: uppercase; color: var(--accent); margin-bottom: 0.3rem;
+        }
+        .option-desc { font-size: 0.88rem; color: var(--text-2); line-height: 1.65; }
+
+        /* ---- Page nav ---- */
+        .page-nav {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+        }
+        .page-nav button {
+            background: none; border: none; font-family: inherit;
+            font-size: 0.9rem; font-weight: 500; color: var(--accent);
+            cursor: pointer; padding: 0.5rem 0; transition: opacity 0.15s;
+        }
+        .page-nav button:hover { opacity: 0.7; }
+        .page-nav .ghost { visibility: hidden; }
+
+        /* ---- Footer ---- */
+        .footer {
+            margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+            text-align: center; font-size: 0.8rem; color: var(--text-3); line-height: 1.8;
+        }
+        .footer strong { color: var(--text-2); font-weight: 600; }
+
+        /* ---- Responsive ---- */
+        @media (max-width: 640px) {
+            .container { padding: 2rem 1.25rem 3rem; }
+            h1 { font-size: 1.8rem; }
+            .options-grid { grid-template-columns: 1fr; }
+            .loop-wrap { grid-template-columns: 1fr; gap: 1rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <div class="header-label">Cognitive Neuroscience &mdash; Adolescent Group</div>
+        <h1>The Story of Me</h1>
+        <p class="subtitle">The brain network that runs when you're not on a task, and the loop it gets stuck in.</p>
+    </header>
+
+    <nav class="nav">
+        <button class="active" onclick="showPage(0, this)">Welcome</button>
+        <button onclick="showPage(1, this)">The network</button>
+        <button onclick="showPage(2, this)">Three modes</button>
+        <button onclick="showPage(3, this)">Loop detector</button>
+        <button onclick="showPage(4, this)">Discussion</button>
+        <button onclick="showPage(5, this)">Closing</button>
+    </nav>
+
+    <!-- ============ PAGE 0: WELCOME ============ -->
+    <div class="page active">
+
+        <div class="section-label warm">Welcome</div>
+        <h2><span class="timing">8 to 10 min</span>About today</h2>
+        <p class="body-text">Right now there's a network in your brain that's running. It runs hardest when you're not doing anything in particular, when you're on the bus or in the shower or trying to fall asleep. It runs the story of you. Sometimes a useful story. Sometimes the same eight seconds on loop for the forty-seventh time.</p>
+        <p class="body-text">It's called the <strong>default mode network</strong>, and it has a real name and a real anatomy and decades of research behind it. Today we're going to figure out what it is, what it does, when it gets stuck, and how to tell whether your brain is doing useful thinking, harmless wandering, or the corrosive loop that pretends to be thinking.</p>
+
+        <div class="callout warm">
+            <div class="callout-label">Confidentiality</div>
+            <p>What's shared here stays here. Names, stories, details, all of it is protected. The only exception is safety.</p>
+        </div>
+
+        <div class="callout">
+            <div class="callout-label">Pass</div>
+            <p><strong>You can pass at any point.</strong> No explanation needed. If something doesn't fit right now, say "pass" and we move on.</p>
+        </div>
+
+        <hr class="divider">
+
+        <div class="section-label">Check-in</div>
+        <h2><span class="timing">10 to 12 min</span>Bridge questions</h2>
+        <p class="body-text">Pick whichever lands. We're warming up to talk about what your brain does when you're not looking, so the entry is gentle.</p>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <div class="step-q">When in the last week did you catch your mind running a conversation that wasn't happening?</div>
+                    <div class="step-hint">A fight with someone in the shower. An apology you rehearsed in the car. The thing you wish you'd said three days ago. You don't have to share who.</div>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <div class="step-q">What's a question you've asked yourself a thousand times that's never produced an answer?</div>
+                    <div class="step-hint">Not a homework question. The other kind. The "why am I" or "what's wrong with me" kind. We will come back to why this question doesn't have an answer.</div>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <div class="step-q">When was the last time you got out of the loop, and what got you out?</div>
+                    <div class="step-hint">A song, a friend texting, finally falling asleep, getting up to do something with your hands. There's an answer. The answer is information.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-nav">
+            <button class="ghost">&#8592; Back</button>
+            <button onclick="showPage(1, document.querySelectorAll('.nav button')[1])">The network &#8594;</button>
+        </div>
+    </div>
+
+    <!-- ============ PAGE 1: THE NETWORK ============ -->
+    <div class="page">
+
+        <div class="section-label warm">The science</div>
+        <h2><span class="timing">12 to 15 min</span>The default mode network</h2>
+        <p class="body-text">Each of these is a real mechanism with a real lab behind it. Tap to open. Try to predict the answer first. Prediction is what makes the reveal land.</p>
+
+        <div class="accordion">
+
+            <div class="acc-item open">
+                <div class="acc-header" onclick="toggleAcc(this)">
+                    <div class="acc-title"><span class="predict-tag">Predict</span>What lights up when you're doing nothing?</div>
+                    <div class="acc-icon">+</div>
+                </div>
+                <div class="acc-body">
+                    <p>For decades, neuroscientists assumed the resting brain was just a quieter version of the working brain. In 2001, <strong>Marcus Raichle</strong> at Washington University in St. Louis ran the math on PET data and found the opposite: a specific set of regions <strong>increased</strong> activity when subjects rested between tasks, and went <strong>quieter</strong> when a task started.</p>
+                    <p>He called it the <strong>default mode network</strong>. The hubs are the medial prefrontal cortex, the posterior cingulate cortex, the precuneus, the angular gyri, and parts of the hippocampus. When you're not on a task, this network runs.</p>
+                    <p>Your brain does not go quiet when you stop doing things. It turns inward.</p>
+                    <div class="citation">Raichle, M.E. et al. (2001). A default mode of brain function. PNAS, 98, 676&ndash;682.</div>
+                </div>
+            </div>
+
+            <div class="acc-item">
+                <div class="acc-header" onclick="toggleAcc(this)">
+                    <div class="acc-title"><span class="predict-tag">Predict</span>What is the network actually doing?</div>
+                    <div class="acc-icon">+</div>
+                </div>
+                <div class="acc-body">
+                    <p>The DMN handles the kind of thinking that's about <strong>you</strong>. Self-referential thinking ("am I the kind of person who..."). Autobiographical memory ("when I was nine..."). Mental time travel ("if I take that class next year..."). Theory of mind ("what was she thinking when she said that"). Constructing the story you tell yourself about who you are.</p>
+                    <p>Kelley and colleagues at Dartmouth showed in 2002 that the medial prefrontal cortex fires harder for "is this word self-descriptive" than for "is this word in capital letters." Same word, different question, different network. The "self" question lights up the DMN.</p>
+                    <div class="aside">This is why "what does it mean about me" is the hardest question to drop. The network is built to keep asking it.</div>
+                    <div class="citation">Kelley, W.M. et al. (2002). Finding the self? An event-related fMRI study. Journal of Cognitive Neuroscience, 14, 785&ndash;794.</div>
+                </div>
+            </div>
+
+            <div class="acc-item">
+                <div class="acc-header" onclick="toggleAcc(this)">
+                    <div class="acc-title"><span class="predict-tag">Predict</span>What does the stuck version look like in the brain?</div>
+                    <div class="acc-icon">+</div>
+                </div>
+                <div class="acc-body">
+                    <p>In 2009, Yvette Sheline's lab at Washington University scanned people with major depression and found <strong>hyperconnectivity</strong> in the DMN, especially between the medial prefrontal cortex and the subgenual anterior cingulate cortex (the part that lights up in sustained sad mood). The deeper the connectivity, the more rumination the person reported.</p>
+                    <p>A 2015 meta-analysis by Hamilton and colleagues at Stanford pooled the studies and confirmed it: depression has a DMN signature, and one of its features is that the network won't let go.</p>
+                    <p>The clinical psychologist <strong>Susan Nolen-Hoeksema</strong> spent thirty years tracking adolescents and showed that <strong>rumination predicts depression onset</strong> the way smoking predicts lung disease. Not the only cause. But a real one, and it's measurable, and it starts in adolescence.</p>
+                    <div class="citation">Sheline et al. (2009). PNAS. Hamilton et al. (2015). Biological Psychiatry. Nolen-Hoeksema (2000). JAP.</div>
+                </div>
+            </div>
+
+            <div class="acc-item">
+                <div class="acc-header" onclick="toggleAcc(this)">
+                    <div class="acc-title"><span class="predict-tag">Predict</span>How much of the day is your mind off-task?</div>
+                    <div class="acc-icon">+</div>
+                </div>
+                <div class="acc-body">
+                    <p>In 2010, Matthew Killingsworth and Daniel Gilbert at Harvard ran a study where 2,250 people pinged on their phones at random moments and reported what they were doing, what they were thinking about, and how they felt. <strong>People's minds were wandering 47 percent of the time.</strong></p>
+                    <p>The harder finding: when their minds were wandering, people were <strong>less happy</strong>, even when they were wandering toward pleasant content. And the wandering predicted later unhappiness more than the unhappiness predicted wandering. Mind-wandering wasn't just a symptom. It was doing something.</p>
+                    <p>Half your waking life is your DMN running its show. The question is which show.</p>
+                    <div class="citation">Killingsworth, M.A. & Gilbert, D.T. (2010). A wandering mind is an unhappy mind. Science, 330, 932.</div>
+                </div>
+            </div>
+
+            <div class="acc-item">
+                <div class="acc-header" onclick="toggleAcc(this)">
+                    <div class="acc-title"><span class="predict-tag">Predict</span>What does meditation actually do at the brain level?</div>
+                    <div class="acc-icon">+</div>
+                </div>
+                <div class="acc-body">
+                    <p>In 2011, Judson Brewer's lab (then at Yale) scanned experienced meditators and found <strong>decreased activity</strong> in the main DMN hubs during meditation. Not zero activity. Less. Even after two weeks of training, novices started to show changes in DMN dynamics.</p>
+                    <p>The mechanism is not "empty your mind." Nobody can. The mechanism is what happens every time you notice your mind has wandered and bring it back. That noticing-and-returning is a neural circuit, and it gets stronger with reps the same way a bicep does.</p>
+                    <p>Mindfulness is not the absence of thoughts. It is the trained ability to notice when the network has hijacked the room.</p>
+                    <div class="aside">This is also why "I tried meditation, it didn't work" usually means "I noticed I was bad at it and quit." The noticing was the skill. You were doing it.</div>
+                    <div class="citation">Brewer, J.A. et al. (2011). Meditation experience is associated with differences in default mode network. PNAS, 108, 20254&ndash;20259.</div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="callout cool">
+            <div class="callout-label">For the room</div>
+            <p>For people in eating disorder recovery, the DMN signature is loud. Studies by Cowdrey and by Boehm have found DMN hyperconnectivity in restrictive anorexia, correlated with how much the person ruminates about food, weight, and control. The food-and-body loop is not a personality flaw. It's a network signature, and networks can be retrained.</p>
+        </div>
+
+        <div class="page-nav">
+            <button onclick="showPage(0, document.querySelectorAll('.nav button')[0])">&#8592; Welcome</button>
+            <button onclick="showPage(2, document.querySelectorAll('.nav button')[2])">Three modes &#8594;</button>
+        </div>
+    </div>
+
+    <!-- ============ PAGE 2: THREE MODES ============ -->
+    <div class="page">
+
+        <div class="section-label warm">The distinction</div>
+        <h2><span class="timing">8 to 10 min</span>Three modes the network can be in</h2>
+        <p class="body-text">The default mode network has more than one setting. The differences matter, because two of them are mostly fine and one is corrosive.</p>
+
+        <div class="mode-stack">
+
+            <div class="mode-card is-wander">
+                <div class="mode-label">Mode 1 &middot; Mind-wandering</div>
+                <h3>The drift</h3>
+                <p>The network is on, attention has left the present. You're in the shower replaying a conversation. You're in class but watching a movie of yourself at the party Friday. About <strong>47 percent</strong> of waking life lives here. Not inherently bad. Memory consolidation, creative incubation, social-self-modeling all happen in the drift.</p>
+                <p>It becomes a problem when it crowds out being in the room with the people you wanted to be in the room with.</p>
+            </div>
+
+            <div class="mode-card is-rumination">
+                <div class="mode-label">Mode 2 &middot; Rumination</div>
+                <h3>The loop</h3>
+                <p>The network is stuck in a corrosive loop on a negative self-narrative. <strong>Repetitive, passive, abstract.</strong> "Why am I like this." "Why does this always happen to me." "What's wrong with me." It feels like thinking. It is not thinking. Real thinking has a destination.</p>
+                <p>Edward Watkins's CBT research separated rumination (abstract, self-immersed) from healthy reflection (concrete, self-distanced) and found that the abstract version <strong>deepens depression</strong> while the concrete version doesn't. The form of the question matters more than the content.</p>
+            </div>
+
+            <div class="mode-card is-solving">
+                <div class="mode-label">Mode 3 &middot; Productive thinking</div>
+                <h3>The work</h3>
+                <p>Concrete, forward, action-yielding. "What specifically happened. What's one small action I can take in the next hour. Who do I need to talk to." This kind of thinking <strong>releases</strong> the network instead of feeding it. The DMN hands off to the task network, the action gets taken, the loop closes.</p>
+                <p>This is the redirect. Not silence. Translation.</p>
+            </div>
+
+        </div>
+
+        <div class="callout warm">
+            <div class="callout-label">The matching principle</div>
+            <p><strong>The goal is not to silence the network.</strong> You can't. Even monks can't. The goal is to notice which mode it's in and choose whether to keep feeding it.</p>
+            <p>Mind-wandering, you let go and come back. Rumination, you name it and translate it into a concrete question. Productive thinking, you keep going and write the action down so it doesn't get lost back into the network.</p>
+        </div>
+
+        <div class="page-nav">
+            <button onclick="showPage(1, document.querySelectorAll('.nav button')[1])">&#8592; The network</button>
+            <button onclick="showPage(3, document.querySelectorAll('.nav button')[3])">Loop detector &#8594;</button>
+        </div>
+    </div>
+
+    <!-- ============ PAGE 3: LOOP DETECTOR ============ -->
+    <div class="page">
+
+        <div class="section-label warm">Practice</div>
+        <h2><span class="timing">15 to 18 min</span>The loop detector</h2>
+        <p class="body-text">Pick a thought. The card on the right diagnoses what mode the network is in, why, and what to do with it. The point is not to memorize a chart. The point is to feel the difference between a real question and a loop pretending to be one.</p>
+
+        <div class="loop-wrap">
+
+            <div class="loop-chips">
+                <div class="loop-chips-label">Pick a thought</div>
+                <button class="loop-chip" onclick="diagnose('rum-1', this)">Why am I always like this</button>
+                <button class="loop-chip" onclick="diagnose('rum-2', this)">Did I sound stupid in third period today</button>
+                <button class="loop-chip" onclick="diagnose('solve-1', this)">I should email the teacher about the makeup test</button>
+                <button class="loop-chip" onclick="diagnose('wander-1', this)">Imagining what dinner with mom is going to be like tomorrow</button>
+                <button class="loop-chip" onclick="diagnose('rum-3', this)">Everyone hates me</button>
+                <button class="loop-chip" onclick="diagnose('wander-2', this)">That song is stuck in my head</button>
+                <button class="loop-chip" onclick="diagnose('solve-2', this)">What's the next step on this assignment</button>
+                <button class="loop-chip" onclick="diagnose('rum-4', this)">Why does my body look like this</button>
+                <button class="loop-chip" onclick="diagnose('solve-3', this)">What if I just emailed her and asked</button>
+                <button class="loop-chip" onclick="diagnose('rum-5', this)">Replaying the screenshot conversation</button>
+            </div>
+
+            <div class="loop-card mode-rumination" id="loop-card">
+                <div class="loop-mode-label" id="loop-mode-label">Rumination &middot; the loop</div>
+                <div class="loop-thought" id="loop-thought">Why am I always like this</div>
+                <div class="loop-diagnosis" id="loop-diagnosis"><strong>Why this is rumination.</strong> Abstract ("always," "like this"), self-immersed, no action available. The question is shaped like a question but the answer doesn't exist as a sentence; it would have to exist as years of evidence the network can't actually weigh.</div>
+                <div class="loop-redirect-label">Redirect</div>
+                <div class="loop-redirect" id="loop-redirect-1"><strong>Name it.</strong> Out loud or in your head: "this is the loop." Naming it shifts you from inside the network to alongside it.</div>
+                <div class="loop-redirect" id="loop-redirect-2"><strong>Translate to a concrete question.</strong> "What specifically happened in the last hour that I'm reacting to. What's one small thing I can do in the next ten minutes." Concrete questions have answers. Loops don't.</div>
+            </div>
+
+        </div>
+
+        <div class="callout">
+            <div class="callout-label">The trick to spot</div>
+            <p>"Why am I like this" is shaped like a question, but it isn't one. <strong>Questions have answers.</strong> This is a loop pretending to be a question. The redirect is to ask a question that has an answer, even a small one.</p>
+        </div>
+
+        <div class="page-nav">
+            <button onclick="showPage(2, document.querySelectorAll('.nav button')[2])">&#8592; Three modes</button>
+            <button onclick="showPage(4, document.querySelectorAll('.nav button')[4])">Discussion &#8594;</button>
+        </div>
+    </div>
+
+    <!-- ============ PAGE 4: DISCUSSION ============ -->
+    <div class="page">
+
+        <div class="section-label warm">Group process</div>
+        <h2><span class="timing">10 min</span>Discussion</h2>
+        <p class="body-text">Pick the question that bothers you most. The one you almost want to skip is usually the one with something in it.</p>
+
+        <div class="questions">
+            <div class="question">
+                <div class="question-label">Default story</div>
+                <div class="question-text">When your mind goes off-task, what story does it usually run?</div>
+                <div class="question-note">Surfaces the autobiographical content of the DMN. The teen who can name it is closer to choosing whether to keep feeding it. Watch for the one who says "I don't know" — sit with that, don't rescue.</div>
+            </div>
+            <div class="question">
+                <div class="question-label">The unanswerable question</div>
+                <div class="question-text">What's a question you've asked yourself a thousand times that has never produced an answer? What would happen if you stopped asking it?</div>
+                <div class="question-note">Targets rumination-as-pseudo-thinking. The "stop asking it" provocation usually meets resistance. Let the resistance sit. Often the loop is doing a job (fending off something worse) and naming the job is the move.</div>
+            </div>
+            <div class="question">
+                <div class="question-label">What the loop wants</div>
+                <div class="question-text">What is the loop telling you it needs that you have not been giving it?</div>
+                <div class="question-note">Reframes rumination as a function, not a defect. Often points to grief, recognition, sleep, or contact. The teen who lands on "I just need someone to know" is naming a treatment plan item.</div>
+            </div>
+            <div class="question">
+                <div class="question-label">Curating the replay</div>
+                <div class="question-text">If your DMN is going to spend half its time replaying things, and that's normal, which things would you want it replaying?</div>
+                <div class="question-note">Holds the dialectic that you can't silence the network, but you can influence what trains into it. This one tends to land lighter than the others. Useful as a closer.</div>
+            </div>
+        </div>
+
+        <div class="page-nav">
+            <button onclick="showPage(3, document.querySelectorAll('.nav button')[3])">&#8592; Loop detector</button>
+            <button onclick="showPage(5, document.querySelectorAll('.nav button')[5])">Closing &#8594;</button>
+        </div>
+    </div>
+
+    <!-- ============ PAGE 5: CLOSING ============ -->
+    <div class="page">
+
+        <div class="section-label warm">This week</div>
+        <h2><span class="timing">5 min</span>Pick one</h2>
+        <p class="body-text">One practice, one boundary, one chance to notice the network at work. Not all four. Not "be more mindful." One.</p>
+
+        <div class="options-grid">
+            <div class="option" onclick="selectOption(this)">
+                <div class="option-label">The catch</div>
+                <div class="option-desc">For one full day, count how many times you catch your mind wandering. The count is the skill, not the silence. Aim for a high count.</div>
+            </div>
+            <div class="option" onclick="selectOption(this)">
+                <div class="option-label">Concrete only</div>
+                <div class="option-desc">When a "why am I like this" loop starts, replace it with one concrete question and answer it in writing. One sentence is enough.</div>
+            </div>
+            <div class="option" onclick="selectOption(this)">
+                <div class="option-label">Two columns</div>
+                <div class="option-desc">At bedtime: rumination thoughts in one column, problem-solving thoughts in the other. Notice the ratio without trying to fix it.</div>
+            </div>
+            <div class="option" onclick="selectOption(this)">
+                <div class="option-label">60-second present</div>
+                <div class="option-desc">Each time you catch yourself in a loop: 60 seconds of paced breathing or a 5-senses scan. The redirect is the rep.</div>
+            </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="section-label">Checkout</div>
+        <h2>One sentence</h2>
+        <p class="body-text">One thing you're taking with you, and one specific moment in the next 48 hours where you will try the practice you picked.</p>
+
+        <div class="callout cool">
+            <div class="callout-label">Facilitator note</div>
+            <p>Push for specificity. "I'll try to notice my thoughts more" is not a plan, it's a wish. "Tomorrow on the bus to school I'll catch one loop and write down a concrete question instead" is a plan. Specificity is what lets the future self find the moment.</p>
+        </div>
+
+        <div class="footer">
+            <strong>Crisis resources</strong><br>
+            988 Suicide &amp; Crisis Lifeline: call or text <strong>988</strong><br>
+            Crisis Text Line: text <strong>HOME</strong> to 741741
+        </div>
+
+        <div class="page-nav">
+            <button onclick="showPage(4, document.querySelectorAll('.nav button')[4])">&#8592; Discussion</button>
+            <button class="ghost">&#8594;</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function showPage(i, btn) {
+    document.querySelectorAll('.page').forEach((p, j) => p.classList.toggle('active', j === i));
+    document.querySelectorAll('.nav button').forEach((b, j) => b.classList.toggle('active', j === i));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleAcc(header) {
+    header.parentElement.classList.toggle('open');
+}
+
+function selectOption(el) {
+    el.closest('.options-grid').querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+}
+
+// ---- LOOP DETECTOR ----
+const THOUGHTS = {
+    'rum-1': {
+        mode: 'rumination', label: 'Rumination · the loop',
+        thought: 'Why am I always like this',
+        diagnosis: '<strong>Why this is rumination.</strong> Abstract ("always," "like this"), self-immersed, no action available. The question is shaped like a question but the answer doesn\'t exist as a sentence; it would have to exist as years of evidence the network can\'t actually weigh.',
+        r1: '<strong>Name it.</strong> Out loud or in your head: "this is the loop." Naming it shifts you from inside the network to alongside it.',
+        r2: '<strong>Translate to a concrete question.</strong> "What specifically happened in the last hour that I\'m reacting to. What\'s one small thing I can do in the next ten minutes." Concrete questions have answers. Loops don\'t.'
+    },
+    'rum-2': {
+        mode: 'rumination', label: 'Rumination · past replay',
+        thought: 'Did I sound stupid in third period today',
+        diagnosis: '<strong>Why this is rumination.</strong> Past-oriented, no action available (the moment is over), and the network will run this on loop because there is nothing in the room to interrupt it. You are not gathering evidence, you are reinforcing the memory.',
+        r1: '<strong>Notice you are training the memory.</strong> Every replay strengthens the trace. The fix is to interrupt before it has run for the eighth time, not to find a smarter answer.',
+        r2: '<strong>Use a sense.</strong> Cold water on your face, hands in something textured, look around the room and name five colors. Pulls the network into the present where it can\'t feed.'
+    },
+    'rum-3': {
+        mode: 'rumination', label: 'Rumination · overgeneralization',
+        thought: 'Everyone hates me',
+        diagnosis: '<strong>Why this is rumination.</strong> Overgeneralized ("everyone"), absolute, no action available. The DMN loves absolute statements because they cannot be tested, which means the loop never resolves.',
+        r1: '<strong>Make it specific.</strong> Replace "everyone" with one name. "I think Maya is mad at me." Now there is something to check, and the loop has somewhere to go.',
+        r2: '<strong>Then ask: what would I do if it were true.</strong> Even imagining the action shifts the network from rumination to problem-solving. Often the action is small, and the dread was bigger than the move.'
+    },
+    'rum-4': {
+        mode: 'rumination', label: 'Rumination · ED-relevant',
+        thought: 'Why does my body look like this',
+        diagnosis: '<strong>Why this is rumination.</strong> Abstract, body-focused, no action available that would actually answer the question. The DMN runs this loop hard in eating disorder recovery because the food-and-body network is overconnected (Cowdrey 2014, Boehm 2014). It feels like thinking. It is the network firing.',
+        r1: '<strong>Recognize the loop, not the content.</strong> The content is bait. The move is to notice "the body loop is running again" and not engage the question on its own terms.',
+        r2: '<strong>Use a recovery skill, not a body-checking response.</strong> Reach for whatever your treatment team has named — meal-plan check, body-image distress card, urge-surf. The body loop wants you to study the body. The skill is to do something else.'
+    },
+    'rum-5': {
+        mode: 'rumination', label: 'Rumination · social replay',
+        thought: 'Replaying the screenshot conversation',
+        diagnosis: '<strong>Why this is rumination.</strong> Past social event, no action available, high emotional charge, and the DMN will keep running the scene at higher resolution every time. You are not figuring it out. You are deepening the rut.',
+        r1: '<strong>One concrete question per replay.</strong> "What is the one thing I actually need to know or say?" Write it down. The act of writing exits the loop.',
+        r2: '<strong>Set a worry window.</strong> "I will think about this for ten minutes at 7 PM, with a notebook." Most of the time the loop loosens just from having an appointment.'
+    },
+    'wander-1': {
+        mode: 'wander', label: 'Mind-wandering · future drift',
+        thought: 'Imagining what dinner with mom is going to be like tomorrow',
+        diagnosis: '<strong>Why this is mind-wandering.</strong> Future-oriented, partially anticipatory, no action immediately available because the event hasn\'t happened. Some mental rehearsal is useful prep. Hours of it is the network feeding on itself.',
+        r1: '<strong>Notice and return.</strong> If the rehearsal has run more than twice without producing a plan, you\'ve crossed from prep into wander. Bring attention back to whatever is actually in front of you.',
+        r2: '<strong>If it keeps coming back, write it down.</strong> One concrete thing: "I will say X if she does Y." Then close the notebook. The network will release once it knows the prep exists somewhere outside itself.'
+    },
+    'wander-2': {
+        mode: 'wander', label: 'Mind-wandering · neutral drift',
+        thought: 'That song is stuck in my head',
+        diagnosis: '<strong>Why this is mind-wandering.</strong> Neutral content, no emotional charge, no action required. The network is running, you are noticing it. This is normal. About half of waking life looks like this.',
+        r1: '<strong>You don\'t need to fix this.</strong> Earworms come and go on their own. Trying to suppress them often makes them louder. Notice it, shrug, move on.',
+        r2: '<strong>If you want to change channels:</strong> sing or hum a different song through to the chorus. Often resets the loop. But this is recreational, not necessary.'
+    },
+    'solve-1': {
+        mode: 'solving', label: 'Productive thinking · forward action',
+        thought: 'I should email the teacher about the makeup test',
+        diagnosis: '<strong>Why this is productive thinking.</strong> Concrete, forward, an action exists, the action is small enough to do today. The DMN handed off to the task network. This is what the redirect from rumination looks like when it works.',
+        r1: '<strong>Keep going.</strong> This is the mode you want more of. Don\'t over-think it.',
+        r2: '<strong>Write the action down.</strong> If you don\'t externalize it, the network will eventually re-absorb it and it will turn back into a loop. "Email Mr. Cooper by 4pm" on a sticky note closes the circuit.'
+    },
+    'solve-2': {
+        mode: 'solving', label: 'Productive thinking · next step',
+        thought: 'What\'s the next step on this assignment',
+        diagnosis: '<strong>Why this is productive thinking.</strong> Concrete ("next step"), action-yielding, has an answer, releases the network when answered. Compare to "why am I bad at school" which is the rumination shape of the same situation.',
+        r1: '<strong>Answer it in one sentence.</strong> "Open the doc and write the first paragraph." That\'s the rep.',
+        r2: '<strong>If "next step" stalls, make the step smaller.</strong> "Open the doc" is a step. "Read the first sentence of what I already wrote" is a step. Make it small enough that the network can\'t find a reason to delay.'
+    },
+    'solve-3': {
+        mode: 'solving', label: 'Productive thinking · imagined action',
+        thought: 'What if I just emailed her and asked',
+        diagnosis: '<strong>Why this is productive thinking.</strong> Forward, action-shaped, contains a verb. The "what if" frame is the bridge from rumination to action. The network is testing the move before committing.',
+        r1: '<strong>Try the move on the page first.</strong> Draft the email. You don\'t have to send it yet. The drafting is the practice.',
+        r2: '<strong>Then decide.</strong> The act of writing the draft usually answers the "should I" question. The DMN was guarding the action. The action is what releases it.'
+    }
+};
+
+const MODE_CLASSES = ['mode-rumination', 'mode-wander', 'mode-solving'];
+
+function diagnose(key, btn) {
+    const t = THOUGHTS[key];
+    if (!t) return;
+    const card = document.getElementById('loop-card');
+    MODE_CLASSES.forEach(c => card.classList.remove(c));
+    card.classList.add('mode-' + t.mode);
+    document.getElementById('loop-mode-label').textContent = t.label;
+    document.getElementById('loop-thought').textContent = t.thought;
+    document.getElementById('loop-diagnosis').innerHTML = t.diagnosis;
+    document.getElementById('loop-redirect-1').innerHTML = t.r1;
+    document.getElementById('loop-redirect-2').innerHTML = t.r2;
+    document.querySelectorAll('.loop-chip').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+}
+</script>
+</body>
+</html>
